@@ -1,0 +1,134 @@
+[project]
+name = "nornir-arista-eos"
+version = "0.1.0"
+description = "Nornir connection plugin for Arista EOS over eAPI, usable from synchronous and asyncio tasks."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Damien Garros", email = "dgarros@gmail.com" }
+]
+requires-python = ">=3.10"
+keywords = ["nornir", "arista", "eos", "eapi", "network", "automation", "asyncio"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Topic :: System :: Networking",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+dependencies = [
+    # Capability-aware (sync + asyncio) connection plugins were introduced in Nornir 3.7.
+    "nornir>=3.7.0b1,<4",
+    "httpx>=0.28,<1",
+    "pydantic>=2.7,<3",
+]
+
+# Lets Nornir open the connection by name, for example host.get_connection("arista_eos", ...).
+[project.entry-points."nornir.plugins.capability_connections"]
+arista_eos = "nornir_arista_eos:EosConnection"
+
+[project.urls]
+Homepage = "https://github.com/nornir-automation/nornir-arista-eos"
+Repository = "https://github.com/nornir-automation/nornir-arista-eos"
+Issues = "https://github.com/nornir-automation/nornir-arista-eos/issues"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "anyio>=4.4",
+    "respx>=0.22",
+    "ruff>=0.17",
+    "ty>=0.0.1a30",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13.0"]
+build-backend = "uv_build"
+
+# ---------------------------------------------------------------------------
+# Ruff
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "B",        # flake8-bugbear
+    "UP",       # pyupgrade
+    "C4",       # flake8-comprehensions
+    "SIM",      # flake8-simplify
+    "RUF",      # ruff-specific
+    "PL",       # pylint
+    "PT",       # flake8-pytest-style
+    "TC",       # flake8-type-checking
+    "ANN",      # flake8-annotations
+    "D",        # pydocstyle
+    "N",        # pep8-naming
+    "PTH",      # flake8-use-pathlib
+    "RET",      # flake8-return
+    "ERA",      # eradicate (commented-out code)
+]
+ignore = [
+    "D100",  # module docstring
+    "D104",  # package docstring
+    "D105",  # magic method docstring
+    "D107",  # __init__ docstring
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.flake8-type-checking]
+# Pydantic resolves annotations at runtime: keep these imports out of TYPE_CHECKING blocks.
+runtime-evaluated-base-classes = ["pydantic.BaseModel"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "ANN", "PLR2004", "S101", "TC"]
+"pyproject.toml" = ["ERA001"]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+# ---------------------------------------------------------------------------
+# ty
+# ---------------------------------------------------------------------------
+[tool.ty.environment]
+python-version = "3.10"
+
+[tool.ty.src]
+include = ["src", "tests"]
+
+[tool.ty.terminal]
+error-on-warning = true
+
+# ---------------------------------------------------------------------------
+# pytest / coverage
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+xfail_strict = true
+
+[tool.coverage.run]
+source = ["nornir_arista_eos"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
