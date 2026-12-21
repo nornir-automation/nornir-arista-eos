@@ -1,0 +1,25 @@
+{
+  "format": "json",
+  "commands": [
+    "show ip bgp neighbors vrf all",
+    "show ipv6 bgp peers vrf all",
+    "show ip bgp summary vrf all",
+    "show ipv6 bgp summary vrf all"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "error": {
+      "data": [
+        {},
+        {
+          "errors": [
+            "Authorization denied for command 'show ip bgp neighbors vrf all'"
+          ]
+        }
+      ],
+      "message": "CLI command 2 of 5 'show ip bgp neighbors vrf all' failed: permission to run command denied",
+      "code": 1005
+    }
+  }
+}

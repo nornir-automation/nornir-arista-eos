@@ -1,0 +1,251 @@
+{
+  "format": "json",
+  "commands": [
+    "show ip bgp neighbors vrf all",
+    "show ipv6 bgp peers vrf all",
+    "show ip bgp summary vrf all",
+    "show ipv6 bgp summary vrf all"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {},
+      {
+        "vrfs": {
+          "default": {
+            "peerList": [
+              {
+                "linkType": "external",
+                "localAsn": "65001",
+                "v6SrTeBestEcmpPaths": 0,
+                "maintenance": false,
+                "v4SrTeBestEcmpPaths": 0,
+                "receivedUpdates": 6,
+                "peerAddress": "192.0.2.2",
+                "lastErrorTimeInfo": {
+                  "firstTime": 36,
+                  "repeats": 1,
+                  "time": 0
+                },
+                "advertisedRestartTime": 0,
+                "establishedTransitions": 3,
+                "bgpPeerCaps": 209977348,
+                "negotiatedVersion": 4,
+                "sentUpdates": 6,
+                "invalidNextHopDirectEbgp": true,
+                "lastEvent": "AdminShutdown",
+                "lastSent": 0,
+                "lastErrorCode": "Cease",
+                "afiSafiInfo": {},
+                "configuredKeepaliveTime": 60,
+                "ttl": 1,
+                "inMessageStats": {
+                  "rtRefreshes": 0,
+                  "notifications": 1,
+                  "queueDepth": 0,
+                  "updates": 6,
+                  "keepalives": 11,
+                  "opens": 4
+                },
+                "autoLocalAddress": "disabled",
+                "keepaliveTime": 60,
+                "bgpSoftReconfigInbound": "Default",
+                "bgpPeerFlags": [
+                  603979776,
+                  787456,
+                  8192
+                ],
+                "bgpPeerOptions3": 3244080,
+                "v6SrTePrefixesSent": 0,
+                "prefixListInfo": {
+                  "filterType": "PrefixList"
+                },
+                "v6PrefixesReceived": 0,
+                "v6BestPaths": 0,
+                "lastErrorSubcode": "peer de-configured",
+                "v4SrTeBestPaths": 0,
+                "state": "Idle",
+                "updownTime": 0,
+                "asn": "65002",
+                "routerId": "192.0.2.2",
+                "v6PrefixesSent": 0,
+                "sentMessages": 24,
+                "version": 4,
+                "v4BestEcmpPaths": 0,
+                "v4SrTePrefixesReceived": 0,
+                "neighborCapabilities": {
+                  "fourOctetAsnCap": {
+                    "enabled": false,
+                    "received": true,
+                    "advertised": true
+                  },
+                  "sendEorMessages": {
+                    "enabled": true,
+                    "received": true,
+                    "advertised": true
+                  },
+                  "addPathsCaps": {
+                    "ipv4Unicast": {
+                      "receivingAddPaths": {
+                        "enabled": false,
+                        "sendCapabilityReceived": false,
+                        "receiveCapabilityAdvertised": true
+                      },
+                      "sendingAddPaths": {
+                        "enabled": false,
+                        "sendCapabilityAdvertised": false,
+                        "receiveCapabilityReceived": true
+                      }
+                    }
+                  },
+                  "multiprotocolCaps": {
+                    "ipv4Unicast": {
+                      "enabled": false,
+                      "received": true,
+                      "advertised": true
+                    }
+                  },
+                  "routeRefreshCap": {
+                    "enabled": false,
+                    "received": true,
+                    "advertised": true
+                  },
+                  "grCaps": {}
+                },
+                "lastErrorRcvdSubcode": "peer de-configured",
+                "lastState": "Established",
+                "lastErrorRcvdTimeInfo": {
+                  "firstTime": 245,
+                  "time": 245
+                },
+                "bgpPeerOptions2": 0,
+                "prependOwnDisabled": false,
+                "v6SrTeBestPaths": 0,
+                "description": "EOS2",
+                "prefixesReceived": 1,
+                "as4": 1,
+                "updateGroupIndex": 2,
+                "confHoldTime": 180,
+                "orrPosition": {},
+                "receivedMessages": 22,
+                "maxTtlHops": null,
+                "vrf": "default",
+                "stalePathRemovalTimer": {},
+                "noComms": true,
+                "holdTime": 180,
+                "peerInUpdateErrors": {
+                  "inUpdErrDisableAfiSafi": 0,
+                  "inUpdErrWithdraw": 0,
+                  "inUpdErrIgnore": 0
+                },
+                "dropStats": {
+                  "inDropNhAfV6": 0,
+                  "inDropNhLocal": 0,
+                  "inDropEnforceFirstAs": 0,
+                  "inDropOrigId": 0,
+                  "outDropV6LocalAddr": 0,
+                  "prefixLuDroppedV6": 0,
+                  "outDropV4LocalAddr": 0,
+                  "prefixLuDroppedV4": 0,
+                  "inDropNhInvalid": 0,
+                  "inDropAsloop": 0
+                },
+                "v4SrTePrefixesSent": 0,
+                "bgpPeerHiscaps": 209977348,
+                "lldpNeighbors": [],
+                "lastErrorRcvdCode": "Cease",
+                "bgpPeerOptions": 169869312,
+                "v4BestPaths": 0,
+                "miscFlags": 0,
+                "v6SrTePrefixesReceived": 0,
+                "prefixesSent": 0,
+                "outMessageStats": {
+                  "rtRefreshes": 0,
+                  "notifications": 3,
+                  "queueDepth": 0,
+                  "updates": 6,
+                  "keepalives": 11,
+                  "opens": 4
+                },
+                "routeMapInfo": {
+                  "filterType": "RouteMap"
+                },
+                "idleReason": "Administratively shut down",
+                "v6BestEcmpPaths": 0,
+                "establishFailHint": "Administratively shut down",
+                "localRouterId": "192.0.2.1",
+                "peerTcpInfo": {
+                  "inqMaxLen": null,
+                  "sndRttVariance": null,
+                  "delayedAckTimeout": null,
+                  "outqLen": null,
+                  "retransTimeout": null,
+                  "sendWindowScale": null,
+                  "congestionWindow": null,
+                  "slowStartThr": null,
+                  "totalRetrans": null,
+                  "sndRtt": null,
+                  "rcvWindow": null,
+                  "rcvWindowScale": null,
+                  "inqLen": null,
+                  "outqMaxLen": null,
+                  "state": null,
+                  "maxSegmentSize": null,
+                  "rcvRtt": null,
+                  "options": null
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "vrfs": {
+          "default": {
+            "peerList": []
+          }
+        }
+      },
+      {
+        "vrfs": {
+          "default": {
+            "routerId": "192.0.2.1",
+            "peers": {
+              "192.0.2.2": {
+                "prefixInBest": 0,
+                "description": "EOS2",
+                "msgSent": 24,
+                "inMsgQueue": 0,
+                "underMaintenance": false,
+                "peerStateIdleReason": "Admin",
+                "prefixReceived": 0,
+                "upDownTime": 1797838236.493009,
+                "version": 4,
+                "msgReceived": 22,
+                "lldpNeighbors": [],
+                "prefixAccepted": 0,
+                "peerState": "Idle",
+                "outMsgQueue": 0,
+                "prefixInBestEcmp": 0,
+                "asn": 65002
+              }
+            },
+            "vrf": "default",
+            "asn": 65001
+          }
+        }
+      },
+      {
+        "vrfs": {
+          "default": {
+            "routerId": "192.0.2.1",
+            "peers": {},
+            "vrf": "default",
+            "asn": 65001
+          }
+        }
+      }
+    ]
+  }
+}

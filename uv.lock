@@ -401,6 +401,11 @@ dependencies = [
     { name = "pydantic" },
 ]
 
+[package.optional-dependencies]
+operations = [
+    { name = "nornir-operations" },
+]
+
 [package.dev-dependencies]
 dev = [
     { name = "anyio" },
@@ -415,8 +420,10 @@ dev = [
 requires-dist = [
     { name = "httpx", specifier = ">=0.28,<1" },
     { name = "nornir", specifier = ">=3.7.0b1,<4" },
+    { name = "nornir-operations", marker = "extra == 'operations'", git = "https://github.com/nornir-automation/nornir-operations.git?rev=5493adc0519626618084b3e9ac41ba76461c9cc0" },
     { name = "pydantic", specifier = ">=2.7,<3" },
 ]
+provides-extras = ["operations"]
 
 [package.metadata.requires-dev]
 dev = [
@@ -426,6 +433,15 @@ dev = [
     { name = "respx", specifier = ">=0.22" },
     { name = "ruff", specifier = ">=0.17" },
     { name = "ty", specifier = ">=0.0.1a30" },
+]
+
+[[package]]
+name = "nornir-operations"
+version = "0.1.0"
+source = { git = "https://github.com/nornir-automation/nornir-operations.git?rev=5493adc0519626618084b3e9ac41ba76461c9cc0#5493adc0519626618084b3e9ac41ba76461c9cc0" }
+dependencies = [
+    { name = "nornir" },
+    { name = "pydantic" },
 ]
 
 [[package]]

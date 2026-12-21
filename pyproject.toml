@@ -32,6 +32,12 @@ dependencies = [
     "pydantic>=2.7,<3",
 ]
 
+[project.optional-dependencies]
+operations = ["nornir-operations>=0.1.0,<0.2"]
+
+[tool.uv.sources]
+nornir-operations = { git = "https://github.com/nornir-automation/nornir-operations.git", rev = "5493adc0519626618084b3e9ac41ba76461c9cc0" }
+
 # Lets Nornir open the connection by name, for example host.get_connection("arista_eos", ...).
 [project.entry-points."nornir.plugins.capability_connections"]
 arista_eos = "nornir_arista_eos:EosConnection"
@@ -122,7 +128,8 @@ error-on-warning = true
 [tool.pytest.ini_options]
 minversion = "8.0"
 testpaths = ["tests"]
-addopts = ["-ra", "--strict-markers", "--strict-config"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "-m", "not eos_lab"]
+markers = ["eos_lab: runs against a disposable two-node cEOS lab"]
 xfail_strict = true
 
 [tool.coverage.run]

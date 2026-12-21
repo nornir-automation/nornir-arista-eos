@@ -1,0 +1,112 @@
+{
+  "format": "json",
+  "commands": [
+    "show lldp neighbors detail",
+    "show port-channel dense"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {},
+      {
+        "lldpNeighbors": {
+          "Management0": {
+            "lldpNeighborInfo": [
+              {
+                "systemCapabilities": {
+                  "bridge": true,
+                  "router": true
+                },
+                "lastChangeTime": 1797837808.909679,
+                "neighborInterfaceInfo": {
+                  "portAndProtocolVlanEnabled": {},
+                  "linkAggregationStatus": "notCapable",
+                  "ztpBootVlan": 0,
+                  "interfaceId_v2": "Management0",
+                  "unknownTlvs": [],
+                  "interfaceIdType": "interfaceName",
+                  "interfaceId": "\"Management0\"",
+                  "autoNegAdvertisedCapabilities": [],
+                  "maxFrameSize": 9232,
+                  "portAndProtocolVlanSupported": {},
+                  "vlanNames": {},
+                  "protocolIdentityInfo": [],
+                  "portVlanId": 0,
+                  "linkAggregationInterfaceId": 0,
+                  "unknownOrgDefinedTlvs": []
+                },
+                "neighborDiscoveryTime": 1797837806.6787326,
+                "lastContactTime": 1797837988.913046,
+                "chassisId": "001c.73e2.68ac",
+                "systemName": "eos2",
+                "systemDescription": "Arista Networks EOS version 4.28.9M-33818481.4289M (engineering build) running on an Arista cEOSLab",
+                "ttl": 120,
+                "managementAddresses": [
+                  {
+                    "oidString": "",
+                    "interfaceNumType": "ifIndex",
+                    "interfaceNum": 999000,
+                    "address": "172.30.39.12",
+                    "addressType": "ipv4"
+                  }
+                ],
+                "chassisIdType": "macAddress"
+              }
+            ]
+          },
+          "Ethernet1": {
+            "lldpNeighborInfo": [
+              {
+                "systemCapabilities": {
+                  "bridge": true,
+                  "router": true
+                },
+                "lastChangeTime": 1797837809.9722834,
+                "neighborInterfaceInfo": {
+                  "portAndProtocolVlanEnabled": {},
+                  "interfaceId": "\"Ethernet1\"",
+                  "ztpBootVlan": 0,
+                  "interfaceId_v2": "Ethernet1",
+                  "unknownTlvs": [],
+                  "interfaceIdType": "interfaceName",
+                  "linkAggregationStatus": "capableAndDisabled",
+                  "interfaceDescription": "Direct link to peer cEOS switch",
+                  "autoNegAdvertisedCapabilities": [],
+                  "maxFrameSize": 9236,
+                  "portAndProtocolVlanSupported": {},
+                  "vlanNames": {},
+                  "protocolIdentityInfo": [],
+                  "portVlanId": 0,
+                  "linkAggregationInterfaceId": 0,
+                  "unknownOrgDefinedTlvs": []
+                },
+                "neighborDiscoveryTime": 1797837807.972282,
+                "lastContactTime": 1797837989.9758487,
+                "chassisId": "001c.73e2.68ac",
+                "systemName": "eos2",
+                "systemDescription": "Arista Networks EOS version 4.28.9M-33818481.4289M (engineering build) running on an Arista cEOSLab",
+                "ttl": 120,
+                "managementAddresses": [
+                  {
+                    "oidString": "",
+                    "interfaceNumType": "ifIndex",
+                    "interfaceNum": 999000,
+                    "address": "172.30.39.12",
+                    "addressType": "ipv4"
+                  }
+                ],
+                "chassisIdType": "macAddress"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "numberOfAggregators": 0,
+        "portChannels": {},
+        "numberOfChannelsInUse": 0
+      }
+    ]
+  }
+}

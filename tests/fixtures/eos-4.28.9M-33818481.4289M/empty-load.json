@@ -1,0 +1,18 @@
+{
+  "format": "json",
+  "commands": [
+    "configure session nornir-0123456789ab",
+    "hostname eos1",
+    "end"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {},
+      {},
+      {},
+      {}
+    ]
+  }
+}

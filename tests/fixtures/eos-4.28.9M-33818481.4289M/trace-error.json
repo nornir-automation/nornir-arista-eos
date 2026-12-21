@@ -1,0 +1,18 @@
+{
+  "format": "text",
+  "commands": [
+    "traceroute 192.0.2.3"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {
+        "output": ""
+      },
+      {
+        "output": "traceroute to 192.0.2.3 (192.0.2.3), 30 hops max, 60 byte packets\nconnect: Permission denied\n"
+      }
+    ]
+  }
+}

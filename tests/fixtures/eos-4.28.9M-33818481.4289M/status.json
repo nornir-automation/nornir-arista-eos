@@ -1,0 +1,45 @@
+{
+  "format": "json",
+  "commands": [
+    "show configuration sessions detail",
+    "show uptime"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {},
+      {
+        "maxSavedSessions": 1,
+        "maxOpenSessions": 5,
+        "sessions": {
+          "nornir-0123456789ab": {
+            "instances": {},
+            "state": "pendingCommitTimer",
+            "commitUser": "admin",
+            "description": "",
+            "commitBy": 865121.177722165,
+            "completedTime": 1797838652.2299411
+          },
+          "cfgd": {
+            "instances": {},
+            "state": "completed",
+            "commitUser": "root",
+            "description": "config replace of commitTimerCheckPointConfig",
+            "completedTime": 1797838622.5735943
+          }
+        }
+      },
+      {
+        "upTime": 865001.21,
+        "loadAvg": [
+          8.08,
+          8.15,
+          6.16
+        ],
+        "users": 0,
+        "currentTime": 1797838652.266479
+      }
+    ]
+  }
+}

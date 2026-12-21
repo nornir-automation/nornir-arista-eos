@@ -1,0 +1,22 @@
+{
+  "format": "json",
+  "commands": [
+    "show system environment power"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "error": {
+      "data": [
+        {},
+        {
+          "errors": [
+            "There seem to be no power supplies connected."
+          ]
+        }
+      ],
+      "message": "CLI command 2 of 2 'show system environment power' failed: could not run command",
+      "code": 1000
+    }
+  }
+}

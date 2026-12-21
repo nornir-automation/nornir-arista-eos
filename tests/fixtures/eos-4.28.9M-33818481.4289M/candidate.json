@@ -1,0 +1,21 @@
+{
+  "format": "text",
+  "commands": [
+    "show session-config named nornir-0123456789ab sanitized"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {
+        "output": ""
+      },
+      {
+        "output": "! Command: show session-configuration named nornir-0123456789ab\n! device: eos1 (cEOSLab, EOS-4.28.9M-33818481.4289M (engineering build))\n!\nno aaa root\n!\nusername admin privilege 15 role network-admin secret sha512 <removed>\n!\nevent-monitor\n!\ntransceiver qsfp default-mode 4x10G\n!\nservice routing protocols model ribd\n!\nhostname eos1\n!\nspanning-tree mode mstp\n!\nmanagement api http-commands\n   protocol http\n   no shutdown\n!\ninterface Ethernet1\n   description Direct link to peer cEOS switch\n   no switchport\n   ip address 192.0.2.1/30\n!\ninterface Loopback123\n   description operation fixture\n!\ninterface Management0\n   ip address 172.30.39.11/24\n!\nip routing\n!\nrouter bgp 65001\n   router-id 192.0.2.1\n   neighbor 192.0.2.2 remote-as 65002\n   neighbor 192.0.2.2 description EOS2\n   network 192.0.2.0/30\n!\nend\n",
+        "warnings": [
+          "Command: show session-configuration named nornir-0123456789ab"
+        ]
+      }
+    ]
+  }
+}

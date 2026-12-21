@@ -1,0 +1,18 @@
+{
+  "format": "text",
+  "commands": [
+    "traceroute 192.0.2.2 source 192.0.2.1"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {
+        "output": ""
+      },
+      {
+        "output": "traceroute to 192.0.2.2 (192.0.2.2), 30 hops max, 60 byte packets\n 1  192.0.2.2 (192.0.2.2)  0.052 ms  0.006 ms  0.007 ms\n"
+      }
+    ]
+  }
+}

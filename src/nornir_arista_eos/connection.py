@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import asyncio
+from threading import Lock
 from typing import TYPE_CHECKING, Any
 
+from nornir_arista_eos._operation_state import OperationState
 from nornir_arista_eos.client import AsyncEosClient, EosClient
 from nornir_arista_eos.options import EosOptions
 
@@ -28,6 +30,9 @@ class EosConnection:
 
     def __init__(self) -> None:
         self._client: EosClient | AsyncEosClient | None = None
+        self._operation_state = OperationState()
+        self._operation_lock = Lock()
+        self._async_operation_lock = asyncio.Lock()
 
     def get_capabilities(self) -> frozenset[ConnectionCapability]:
         """Declare that the connection can be opened from synchronous and from asyncio tasks."""
@@ -54,6 +59,7 @@ class EosConnection:
     def close(self) -> None:
         """Close the synchronous client. Safe to call more than once."""
         client, self._client = self._client, None
+        self._operation_state = OperationState()
         if isinstance(client, EosClient):
             client.close()
 
@@ -75,6 +81,7 @@ class EosConnection:
     async def aclose(self) -> None:
         """Close the asyncio client. Safe to call more than once."""
         client, self._client = self._client, None
+        self._operation_state = OperationState()
         if isinstance(client, AsyncEosClient):
             await client.aclose()
 

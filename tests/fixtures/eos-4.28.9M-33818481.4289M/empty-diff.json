@@ -1,0 +1,18 @@
+{
+  "format": "text",
+  "commands": [
+    "show session-config named nornir-0123456789ab diffs"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {
+        "output": ""
+      },
+      {
+        "output": ""
+      }
+    ]
+  }
+}

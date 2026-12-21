@@ -1,0 +1,58 @@
+{
+  "format": "json",
+  "commands": [
+    "show processes top once"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {},
+      {
+        "cpuInfo": {
+          "%Cpu(s)": {
+            "idle": 82.6,
+            "stolen": 0.0,
+            "user": 13.2,
+            "swIrq": 0.8,
+            "ioWait": 0.0,
+            "system": 3.3,
+            "hwIrq": 0.0,
+            "nice": 0.0
+          }
+        },
+        "timeInfo": {
+          "upTime": 864339.35,
+          "loadAvg": [
+            0.97,
+            2.3,
+            3.27
+          ],
+          "users": 0,
+          "currentTime": 1797837990.402552
+        },
+        "memInfo": {
+          "physicalMem": {
+            "memFree": 2225152,
+            "memTotal": 32220467,
+            "memBuffer": 17474150,
+            "memUsed": 12521164
+          },
+          "swapMem": {
+            "memFree": 0,
+            "memTotal": 0,
+            "memBuffer": 13869260,
+            "memUsed": 0
+          }
+        },
+        "threadsStateInfo": {
+          "zombie": 0,
+          "run": 2,
+          "sleep": 78,
+          "total": 80,
+          "stop": 0
+        }
+      }
+    ]
+  }
+}

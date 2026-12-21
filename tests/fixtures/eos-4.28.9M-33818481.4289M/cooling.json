@@ -1,0 +1,27 @@
+{
+  "format": "json",
+  "commands": [
+    "show system environment cooling"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {},
+      {
+        "defaultZones": false,
+        "numCoolingZones": [],
+        "coolingMode": "automatic",
+        "shutdownOnInsufficientFans": true,
+        "airflowDirection": "unknownAirflowDirection",
+        "overrideFanSpeed": 0,
+        "powerSupplySlots": [],
+        "fanTraySlots": [],
+        "minFanSpeed": 0,
+        "currentZones": 1,
+        "configuredZones": 0,
+        "systemStatus": "unknownCoolingAlarmLevel"
+      }
+    ]
+  }
+}

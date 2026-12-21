@@ -1,0 +1,188 @@
+{
+  "format": "json",
+  "commands": [
+    "show interfaces",
+    "show clock"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {},
+      {
+        "interfaces": {
+          "Management0": {
+            "lastStatusChangeTimestamp": 1797837804.6522112,
+            "lanes": 0,
+            "name": "Management0",
+            "interfaceStatus": "connected",
+            "autoNegotiate": "success",
+            "loopbackMode": "loopbackNone",
+            "burnedInAddress": "12:56:44:b7:c7:55",
+            "l2Mru": 0,
+            "interfaceStatistics": {
+              "inBitsRate": 1074.8241683104072,
+              "inPktsRate": 0.7514883978270726,
+              "outBitsRate": 1398.800023025714,
+              "updateInterval": 300.0,
+              "outPktsRate": 0.8075572788829871
+            },
+            "mtu": 1500,
+            "hardware": "ethernet",
+            "duplex": "duplexFull",
+            "bandwidth": 1000000000,
+            "forwardingModel": "routed",
+            "lineProtocolStatus": "up",
+            "l3MtuConfigured": false,
+            "interfaceCounters": {
+              "outBroadcastPkts": 0,
+              "outTotalPkts": 380,
+              "outUcastPkts": 380,
+              "totalOutErrors": 0,
+              "inMulticastPkts": 0,
+              "counterRefreshTime": 1797837990.172399,
+              "inBroadcastPkts": 0,
+              "outputErrorsDetail": {
+                "deferredTransmissions": 0,
+                "txPause": 0,
+                "collisions": 0,
+                "lateCollisions": 0
+              },
+              "inOctets": 64379,
+              "outDiscards": 0,
+              "outOctets": 80065,
+              "inUcastPkts": 366,
+              "inTotalPkts": 366,
+              "inputErrorsDetail": {
+                "runtFrames": 0,
+                "rxPause": 0,
+                "fcsErrors": 0,
+                "alignmentErrors": 0,
+                "giantFrames": 0,
+                "symbolErrors": 0
+              },
+              "linkStatusChanges": 3,
+              "outMulticastPkts": 0,
+              "totalInErrors": 0,
+              "inDiscards": 0
+            },
+            "interfaceAddress": [
+              {
+                "secondaryIpsOrderedList": [],
+                "broadcastAddress": "255.255.255.255",
+                "virtualSecondaryIps": {},
+                "dhcp": false,
+                "secondaryIps": {},
+                "primaryIp": {
+                  "maskLen": 24,
+                  "address": "172.30.39.11"
+                },
+                "virtualSecondaryIpsOrderedList": [],
+                "virtualIp": {
+                  "maskLen": 0,
+                  "address": "0.0.0.0"
+                }
+              }
+            ],
+            "physicalAddress": "12:56:44:b7:c7:55",
+            "description": ""
+          },
+          "Ethernet1": {
+            "lastStatusChangeTimestamp": 1797837805.9656677,
+            "lanes": 0,
+            "name": "Ethernet1",
+            "interfaceStatus": "connected",
+            "autoNegotiate": "unknown",
+            "loopbackMode": "loopbackNone",
+            "burnedInAddress": "aa:c1:ab:3f:27:97",
+            "l2Mru": 0,
+            "interfaceStatistics": {
+              "inBitsRate": 0.0,
+              "inPktsRate": 0.0,
+              "outBitsRate": 0.0,
+              "updateInterval": 300.0,
+              "outPktsRate": 0.0
+            },
+            "mtu": 1500,
+            "hardware": "ethernet",
+            "duplex": "duplexFull",
+            "bandwidth": 1000000000,
+            "forwardingModel": "routed",
+            "lineProtocolStatus": "up",
+            "l3MtuConfigured": false,
+            "interfaceCounters": {
+              "outBroadcastPkts": 0,
+              "outTotalPkts": 0,
+              "outUcastPkts": 0,
+              "totalOutErrors": 0,
+              "inMulticastPkts": 8,
+              "counterRefreshTime": 1797837990.169187,
+              "inBroadcastPkts": 1,
+              "outputErrorsDetail": {
+                "deferredTransmissions": 0,
+                "txPause": 0,
+                "collisions": 0,
+                "lateCollisions": 0
+              },
+              "inOctets": 5278,
+              "outDiscards": 0,
+              "outOctets": 0,
+              "inUcastPkts": 36,
+              "inTotalPkts": 45,
+              "inputErrorsDetail": {
+                "runtFrames": 0,
+                "rxPause": 0,
+                "fcsErrors": 0,
+                "alignmentErrors": 0,
+                "giantFrames": 0,
+                "symbolErrors": 0
+              },
+              "linkStatusChanges": 2,
+              "outMulticastPkts": 0,
+              "totalInErrors": 0,
+              "inDiscards": 0
+            },
+            "interfaceAddress": [
+              {
+                "secondaryIpsOrderedList": [],
+                "broadcastAddress": "255.255.255.255",
+                "virtualSecondaryIps": {},
+                "dhcp": false,
+                "secondaryIps": {},
+                "primaryIp": {
+                  "maskLen": 30,
+                  "address": "192.0.2.1"
+                },
+                "virtualSecondaryIpsOrderedList": [],
+                "virtualIp": {
+                  "maskLen": 0,
+                  "address": "0.0.0.0"
+                }
+              }
+            ],
+            "physicalAddress": "aa:c1:ab:3f:27:97",
+            "description": "Direct link to peer cEOS switch"
+          }
+        }
+      },
+      {
+        "clockSource": {
+          "local": true
+        },
+        "timezone": "UTC",
+        "utcTime": 1797837990.173622,
+        "localTime": {
+          "dayOfWeek": 0,
+          "dayOfYear": 355,
+          "sec": 30,
+          "min": 26,
+          "hour": 7,
+          "year": 2026,
+          "dayOfMonth": 21,
+          "daylightSavingsAdjust": 0,
+          "month": 12
+        }
+      }
+    ]
+  }
+}

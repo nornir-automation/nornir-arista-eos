@@ -1,0 +1,25 @@
+{
+  "format": "text",
+  "commands": [
+    "ping vrf NO-SUCH-VRF 192.0.2.2 repeat 1 size 100 timeout 2"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "error": {
+      "data": [
+        {
+          "output": ""
+        },
+        {
+          "output": "% VRF 'NO-SUCH-VRF' is not active\n",
+          "errors": [
+            "VRF 'NO-SUCH-VRF' is not active"
+          ]
+        }
+      ],
+      "message": "CLI command 2 of 2 'ping vrf NO-SUCH-VRF 192.0.2.2 repeat 1 size 100 timeout 2' failed: could not run command",
+      "code": 1000
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format": "json",
+  "commands": [
+    "configure session nornir-0123456789ab",
+    "unsupported-operation-fixture",
+    "end"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "error": {
+      "data": [
+        {},
+        {},
+        {
+          "errors": [
+            "Invalid input (at token 0: 'unsupported-operation-fixture')"
+          ]
+        }
+      ],
+      "message": "CLI command 3 of 4 'unsupported-operation-fixture' failed: invalid command",
+      "code": 1002
+    }
+  }
+}
