@@ -1,0 +1,18 @@
+{
+  "format": "json",
+  "commands": [
+    "copy running-config startup-config"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {},
+      {
+        "messages": [
+          "Copy completed successfully."
+        ]
+      }
+    ]
+  }
+}

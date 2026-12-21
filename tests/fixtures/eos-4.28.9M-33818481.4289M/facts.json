@@ -1,0 +1,40 @@
+{
+  "format": "json",
+  "commands": [
+    "show version",
+    "show hostname"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {},
+      {
+        "imageFormatVersion": "1.0",
+        "cEosToolsVersion": "1.1",
+        "uptime": 211.66253447532654,
+        "modelName": "cEOSLab",
+        "kernelVersion": "7.0.0-1017-aws",
+        "internalVersion": "4.28.9M-33818481.4289M",
+        "memTotal": 32220516,
+        "mfgName": "Arista",
+        "serialNumber": "FBBA1D38242C5693EED1C9167C2A7CD8",
+        "systemMacAddress": "00:1c:73:db:22:61",
+        "bootupTimestamp": 1797837778.5325456,
+        "memFree": 13871004,
+        "version": "4.28.9M-33818481.4289M (engineering build)",
+        "configMacAddress": "00:00:00:00:00:00",
+        "isIntlVersion": false,
+        "imageOptimization": "None",
+        "internalBuildId": "fbbea971-90ea-42d1-9dc4-05cbad089483",
+        "hardwareRevision": "",
+        "hwMacAddress": "00:00:00:00:00:00",
+        "architecture": "i686"
+      },
+      {
+        "fqdn": "eos1",
+        "hostname": "eos1"
+      }
+    ]
+  }
+}

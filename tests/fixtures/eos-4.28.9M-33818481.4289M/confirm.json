@@ -1,0 +1,14 @@
+{
+  "format": "json",
+  "commands": [
+    "configure session nornir-0123456789ab commit"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {},
+      {}
+    ]
+  }
+}

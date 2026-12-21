@@ -1,0 +1,22 @@
+{
+  "format": "json",
+  "commands": [
+    "configure session nornir-0123456789ab",
+    "rollback clean-config",
+    "interface Loopback123",
+    "description operation fixture",
+    "end"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+    ]
+  }
+}

@@ -109,19 +109,70 @@ Other errors:
 
 All three derive from `EosError`.
 
+## Run nornir-operations over eAPI
+
+Install the `operations` extra and register the tasks once per application. The feature branch pins the unreleased catalog in `uv.lock`. From this checkout, install it with `uv sync --extra operations`. Distribution of the extra through PyPI depends on the corresponding `nornir-operations` release.
+
+```python
+from nornir import InitNornir
+
+from nornir_arista_eos.operations import register_operations
+
+register_operations(mode="sync")
+nr = InitNornir(config_file="config.yaml")
+results = nr.run_operation("get_bgp_neighbors", connection="arista_eos").result()
+print(results["leaf1"][0].result)
+```
+
+For asyncio, register with `mode="async"`, select Nornir's `asyncio` runner, then call `await nr.arun_operation(...).result()`. The registry defaults to platform `eos` and connection `arista_eos`. Use `platform="arista_eos"` if that is the platform in your inventory. Pass `operations=["get_facts", "get_interfaces"]` to register a subset, or `replace=True` to replace tasks for the same keys. The module also exports the tasks directly, with an `a` prefix for asyncio tasks, such as `get_facts` and `aget_facts`.
+
+All 16 catalog Operations are available. They include the six getters, `ping` and `traceroute`, and the configuration workflow from `load_config` to `rollback_config`. Each host returns the catalog's output model, and a device error fails that host independently.
+
+### Configuration sessions
+
+Use the same open Nornir connections for each step.
+
+```python
+nr.run_operation(
+    "load_config",
+    {"config": "interface Loopback123\n description Example"},
+    connection="arista_eos",
+).result()
+diffs = nr.run_operation("diff_config", connection="arista_eos").result()
+# Review diffs and handle any failed hosts before continuing.
+nr.run_operation(
+    "commit_config",
+    {"revert_in": 120, "save": True},
+    connection="arista_eos",
+).result()
+status = nr.run_operation("get_commit_status", connection="arista_eos").result()
+# Verify the change before confirming.
+nr.run_operation("confirm_commit", connection="arista_eos").result()
+```
+
+`configure` stages, diffs, and commits in one run. Nornir's dry-run mode shows the diff and discards the candidate. A timed commit saves startup configuration only when confirmed and only if the original commit requested a save. `rollback_config` cancels a pending commit from this connection or restores the running configuration from its last pre-commit checkpoint. The connection forgets the checkpoint on close.
+
+Run `discard_config` before closing if a candidate is still staged. To inspect sessions left by an earlier process, run `show configuration sessions detail` on EOS. After identifying an abandoned session, remove it with `configure session <name> abort`. Checkpoints follow the device's retention policy.
+
+### Validated EOS behavior
+
+The Operations were tested on cEOS `4.28.9M-33818481.4289M`. Getters consume JSON state. Configurations and diffs are returned as ordered CLI documents from eAPI, with `get_config(clean=True)` filtering volatile headers on EOS. EOS supports `sanitized=True` for running and candidate configurations. Startup sanitization and commit messages raise `UnsupportedInput`.
+
+Pass `ttl=64` to `ping` on the tested image. For `traceroute`, pass `ttl=30, timeout=5`. These are the native values used by this cEOS build. Other values, including the catalog defaults where they differ, raise `UnsupportedInput`.
+
 ## Development
 
 The project uses [uv](https://docs.astral.sh/uv/).
 
 ```bash
-uv sync
-uv run pytest
-uv run ruff format --check
-uv run ruff check
-uv run ty check
+uv sync --locked --extra operations
+uv run --locked --extra operations pytest --cov
+uv run --locked --extra operations ruff format --check
+uv run --locked --extra operations ruff check
+uv run --locked --extra operations ty check
 ```
 
-The tests answer requests with eAPI replies written in the test code, so they need no EOS device.
+The standard suite runs without an EOS device. Operations tests replay [captured cEOS replies](tests/fixtures/README.md). Run the [two-node cEOS suite](tests/lab/README.md) with `pytest -m eos_lab`.
 
 ## License
 

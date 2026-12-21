@@ -1,0 +1,37 @@
+{
+  "format": "json",
+  "commands": [
+    "show configuration sessions detail",
+    "show uptime"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {},
+      {
+        "maxSavedSessions": 1,
+        "maxOpenSessions": 5,
+        "sessions": {
+          "cfg3": {
+            "instances": {},
+            "state": "completed",
+            "commitUser": "admin",
+            "description": "config replace of nornir-abcdef012345",
+            "completedTime": 1797837995.2624552
+          }
+        }
+      },
+      {
+        "upTime": 864344.24,
+        "loadAvg": [
+          0.89,
+          2.26,
+          3.25
+        ],
+        "users": 0,
+        "currentTime": 1797837995.295779
+      }
+    ]
+  }
+}

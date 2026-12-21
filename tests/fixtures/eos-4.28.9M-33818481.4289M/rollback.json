@@ -1,0 +1,14 @@
+{
+  "format": "json",
+  "commands": [
+    "configure replace checkpoint:nornir-abcdef012345"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {},
+      {}
+    ]
+  }
+}

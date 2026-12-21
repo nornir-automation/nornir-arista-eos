@@ -1,0 +1,43 @@
+{
+  "format": "json",
+  "commands": [
+    "show configuration sessions detail",
+    "show uptime"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {},
+      {
+        "maxSavedSessions": 1,
+        "maxOpenSessions": 5,
+        "sessions": {
+          "cfgc": {
+            "instances": {},
+            "state": "completed",
+            "commitUser": "admin",
+            "description": "config replace of nornir-lab-lldp",
+            "completedTime": 1797838594.7672446
+          },
+          "nornir-0123456789ab": {
+            "instances": {},
+            "state": "pending",
+            "commitUser": "",
+            "description": ""
+          }
+        }
+      },
+      {
+        "upTime": 864970.86,
+        "loadAvg": [
+          7.6,
+          8.12,
+          6.08
+        ],
+        "users": 0,
+        "currentTime": 1797838621.915502
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format": "text",
+  "commands": [
+    "traceroute vrf NO-SUCH-VRF 192.0.2.2"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "error": {
+      "data": [
+        {
+          "output": ""
+        },
+        {
+          "output": "% VRF 'NO-SUCH-VRF' is not active\n",
+          "errors": [
+            "VRF 'NO-SUCH-VRF' is not active"
+          ]
+        }
+      ],
+      "message": "CLI command 2 of 2 'traceroute vrf NO-SUCH-VRF 192.0.2.2' failed: could not run command",
+      "code": 1000
+    }
+  }
+}

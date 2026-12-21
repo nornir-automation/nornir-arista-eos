@@ -1,0 +1,18 @@
+{
+  "format": "text",
+  "commands": [
+    "ping 192.0.2.2 repeat 1 size 100 timeout 2 source Ethernet1"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {
+        "output": ""
+      },
+      {
+        "output": "PING 192.0.2.2 (192.0.2.2) from 192.0.2.1 : 72(100) bytes of data.\n80 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=0.049 ms\n\n--- 192.0.2.2 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 0.049/0.049/0.049/0.000 ms\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format": "text",
+  "commands": [
+    "ping 192.0.2.3 repeat 1 size 100 timeout 1"
+  ],
+  "reply": {
+    "jsonrpc": "2.0",
+    "id": "capture",
+    "result": [
+      {
+        "output": ""
+      },
+      {
+        "output": "WARNING: pinging broadcast address\nPING 192.0.2.3 (192.0.2.3) 72(100) bytes of data.\n\n--- 192.0.2.3 ping statistics ---\n1 packets transmitted, 0 received, 100% packet loss, time 0ms\n\n"
+      }
+    ]
+  }
+}
