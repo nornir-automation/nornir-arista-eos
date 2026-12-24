@@ -11,7 +11,7 @@ authors = [
 requires-python = ">=3.10"
 keywords = ["nornir", "arista", "eos", "eapi", "network", "automation", "asyncio"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
     "Framework :: AsyncIO",
     "Intended Audience :: Developers",
     "Intended Audience :: System Administrators",

@@ -9,7 +9,7 @@ The plugin is registered as `arista_eos`. Tasks can open it in either of the two
 
 Nornir binds each open connection to the mode that opened it. To switch modes on a host, close the connection first.
 
-Status: pre-alpha. The plugin requires Nornir 3.7 or later and Python 3.10 or later.
+Status: alpha. The plugin requires Nornir 3.7 or later and Python 3.10 or later.
 
 ## Install
 
