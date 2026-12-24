@@ -309,12 +309,14 @@ def register_operations(
 ) -> None:
     """Register EOS tasks with Nornir for one run mode.
 
+    Nornir stores the two modes separately. Call this once per mode to register both.
+
     Args:
         mode: Register synchronous (``"sync"``) or asyncio (``"async"``) tasks.
         platform: Inventory platform name that selects these tasks.
         connection: Registered name of the EOS connection plugin.
         operations: Operation names to register. All 16 are registered by default.
-        replace: Replace tasks already registered for the selected keys.
+        replace: Replace tasks already registered for the selected keys in this mode.
 
     Raises:
         ValueError: A mode, platform, connection, or operation name is invalid.
@@ -336,7 +338,9 @@ def register_operations(
     with _REGISTRATION_LOCK:
         if not replace:
             tasks = {
-                name: task for name, task in tasks.items() if not _already_registered(name, platform, connection, task)
+                name: task
+                for name, task in tasks.items()
+                if not _already_registered(name, platform, connection, mode, task)
             }
         for name, task in tasks.items():
             bound = (
@@ -347,9 +351,11 @@ def register_operations(
             )
 
 
-def _already_registered(name: str, platform: str, connection: str, task: Callable[..., object]) -> bool:
+def _already_registered(
+    name: str, platform: str, connection: str, mode: Literal["sync", "async"], task: Callable[..., object]
+) -> bool:
     try:
-        existing = OperationRegistry.get(name, platform, connection)
+        existing = OperationRegistry.get(name, platform, connection, kind=mode)
     except OperationNotRegisteredError:
         return False
     if existing.task is task or (

@@ -27,16 +27,13 @@ classifiers = [
 ]
 dependencies = [
     # Capability-aware (sync + asyncio) connection plugins were introduced in Nornir 3.7.
-    "nornir>=3.7.0b1,<4",
+    "nornir>=3.7,<4",
     "httpx>=0.28,<1",
     "pydantic>=2.7,<3",
 ]
 
 [project.optional-dependencies]
 operations = ["nornir-operations>=0.1.0,<0.2"]
-
-[tool.uv.sources]
-nornir-operations = { git = "https://github.com/nornir-automation/nornir-operations.git", rev = "5493adc0519626618084b3e9ac41ba76461c9cc0" }
 
 # Lets Nornir open the connection by name, for example host.get_connection("arista_eos", ...).
 [project.entry-points."nornir.plugins.capability_connections"]
@@ -46,6 +43,7 @@ arista_eos = "nornir_arista_eos:EosConnection"
 Homepage = "https://github.com/nornir-automation/nornir-arista-eos"
 Repository = "https://github.com/nornir-automation/nornir-arista-eos"
 Issues = "https://github.com/nornir-automation/nornir-arista-eos/issues"
+Changelog = "https://github.com/nornir-automation/nornir-arista-eos/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
