@@ -9,7 +9,7 @@ The plugin is registered as `arista_eos`. Tasks can open it in either of the two
 
 Nornir binds each open connection to the mode that opened it. To switch modes on a host, close the connection first.
 
-Status: pre-alpha. The plugin depends on Nornir 3.7, which is a pre-release (`3.7.0b1`).
+Status: alpha. The plugin requires Nornir 3.7 or later and Python 3.10 or later.
 
 ## Install
 
@@ -111,20 +111,36 @@ All three derive from `EosError`.
 
 ## Run nornir-operations over eAPI
 
-Install the `operations` extra and register the tasks once per application. The feature branch pins the unreleased catalog in `uv.lock`. From this checkout, install it with `uv sync --extra operations`. Distribution of the extra through PyPI depends on the corresponding `nornir-operations` release.
+Install the `operations` extra, which adds [nornir-operations](https://pypi.org/project/nornir-operations/):
+
+```bash
+pip install "nornir-arista-eos[operations]"
+```
+
+Nornir finds the EOS tasks through entry points, so no import or registration is needed for hosts with platform `eos` and connection `arista_eos`:
 
 ```python
 from nornir import InitNornir
 
-from nornir_arista_eos.operations import register_operations
-
-register_operations(mode="sync")
 nr = InitNornir(config_file="config.yaml")
 results = nr.run_operation("get_bgp_neighbors", connection="arista_eos").result()
 print(results["leaf1"][0].result)
 ```
 
-For asyncio, register with `mode="async"`, select Nornir's `asyncio` runner, then call `await nr.arun_operation(...).result()`. The registry defaults to platform `eos` and connection `arista_eos`. Use `platform="arista_eos"` if that is the platform in your inventory. Pass `operations=["get_facts", "get_interfaces"]` to register a subset, or `replace=True` to replace tasks for the same keys. The module also exports the tasks directly, with an `a` prefix for asyncio tasks, such as `get_facts` and `aget_facts`.
+For asyncio, select Nornir's `asyncio` runner, then call `await nr.arun_operation(...).result()`. Nornir selects the synchronous or asyncio task from the kind of run.
+
+If your inventory uses another platform name, or you registered the connection plugin under another name, register the tasks once per application and per mode:
+
+```python
+from nornir_arista_eos.operations import register_operations
+
+register_operations(mode="sync", platform="arista_eos")
+register_operations(mode="async", platform="arista_eos")
+```
+
+Pass `connection` for another connection name, `operations=["get_facts", "get_interfaces"]` to register a subset, or `replace=True` to replace tasks for the same keys. To use your own task for platform `eos` and connection `arista_eos`, register it with `OperationRegistry.register(..., replace=True)`. The module also exports the tasks directly, with an `a` prefix for asyncio tasks, such as `get_facts` and `aget_facts`.
+
+Without the `operations` extra, the connection plugin works, but the EOS entry points cannot be loaded. `OperationRegistry.load()` and `OperationRegistry.operations()` then raise an error that names the missing extra.
 
 All 16 catalog Operations are available. They include the six getters, `ping` and `traceroute`, and the configuration workflow from `load_config` to `rollback_config`. Each host returns the catalog's output model, and a device error fails that host independently.
 
@@ -172,8 +188,10 @@ uv run --locked --extra operations ruff check
 uv run --locked --extra operations ty check
 ```
 
-The standard suite runs without an EOS device. Operations tests replay [captured cEOS replies](tests/fixtures/README.md). Run the [two-node cEOS suite](tests/lab/README.md) with `pytest -m eos_lab`.
+The standard suite runs without an EOS device. Operations tests replay [captured cEOS replies](https://github.com/nornir-automation/nornir-arista-eos/blob/main/tests/fixtures/README.md). Run the [two-node cEOS suite](https://github.com/nornir-automation/nornir-arista-eos/blob/main/tests/lab/README.md) with `pytest -m eos_lab`.
+
+To publish a version, follow the [release guide](https://github.com/nornir-automation/nornir-arista-eos/blob/main/dev/guides/releasing.md). Changes in each version are in the [changelog](https://github.com/nornir-automation/nornir-arista-eos/blob/main/CHANGELOG.md).
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](https://github.com/nornir-automation/nornir-arista-eos/blob/main/LICENSE).

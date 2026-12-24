@@ -11,7 +11,7 @@ authors = [
 requires-python = ">=3.10"
 keywords = ["nornir", "arista", "eos", "eapi", "network", "automation", "asyncio"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
     "Framework :: AsyncIO",
     "Intended Audience :: Developers",
     "Intended Audience :: System Administrators",
@@ -27,7 +27,7 @@ classifiers = [
 ]
 dependencies = [
     # Capability-aware (sync + asyncio) connection plugins were introduced in Nornir 3.7.
-    "nornir>=3.7.0b1,<4",
+    "nornir>=3.7,<4",
     "httpx>=0.28,<1",
     "pydantic>=2.7,<3",
 ]
@@ -35,17 +35,51 @@ dependencies = [
 [project.optional-dependencies]
 operations = ["nornir-operations>=0.1.0,<0.2"]
 
-[tool.uv.sources]
-nornir-operations = { git = "https://github.com/nornir-automation/nornir-operations.git", rev = "5493adc0519626618084b3e9ac41ba76461c9cc0" }
-
 # Lets Nornir open the connection by name, for example host.get_connection("arista_eos", ...).
 [project.entry-points."nornir.plugins.capability_connections"]
 arista_eos = "nornir_arista_eos:EosConnection"
+
+# Lets Nornir find the EOS task of each Operation, named <operation>.<platform>.<connection>.<kind>.
+# The tasks need the "operations" extra.
+[project.entry-points."nornir.plugins.operation_tasks"]
+"load_config.eos.arista_eos.sync" = "nornir_arista_eos.operations:load_config"
+"load_config.eos.arista_eos.async" = "nornir_arista_eos.operations:aload_config"
+"diff_config.eos.arista_eos.sync" = "nornir_arista_eos.operations:diff_config"
+"diff_config.eos.arista_eos.async" = "nornir_arista_eos.operations:adiff_config"
+"discard_config.eos.arista_eos.sync" = "nornir_arista_eos.operations:discard_config"
+"discard_config.eos.arista_eos.async" = "nornir_arista_eos.operations:adiscard_config"
+"commit_config.eos.arista_eos.sync" = "nornir_arista_eos.operations:commit_config"
+"commit_config.eos.arista_eos.async" = "nornir_arista_eos.operations:acommit_config"
+"confirm_commit.eos.arista_eos.sync" = "nornir_arista_eos.operations:confirm_commit"
+"confirm_commit.eos.arista_eos.async" = "nornir_arista_eos.operations:aconfirm_commit"
+"rollback_config.eos.arista_eos.sync" = "nornir_arista_eos.operations:rollback_config"
+"rollback_config.eos.arista_eos.async" = "nornir_arista_eos.operations:arollback_config"
+"get_commit_status.eos.arista_eos.sync" = "nornir_arista_eos.operations:get_commit_status"
+"get_commit_status.eos.arista_eos.async" = "nornir_arista_eos.operations:aget_commit_status"
+"configure.eos.arista_eos.sync" = "nornir_arista_eos.operations:configure"
+"configure.eos.arista_eos.async" = "nornir_arista_eos.operations:aconfigure"
+"get_config.eos.arista_eos.sync" = "nornir_arista_eos.operations:get_config"
+"get_config.eos.arista_eos.async" = "nornir_arista_eos.operations:aget_config"
+"get_facts.eos.arista_eos.sync" = "nornir_arista_eos.operations:get_facts"
+"get_facts.eos.arista_eos.async" = "nornir_arista_eos.operations:aget_facts"
+"get_interfaces.eos.arista_eos.sync" = "nornir_arista_eos.operations:get_interfaces"
+"get_interfaces.eos.arista_eos.async" = "nornir_arista_eos.operations:aget_interfaces"
+"get_lldp_neighbors.eos.arista_eos.sync" = "nornir_arista_eos.operations:get_lldp_neighbors"
+"get_lldp_neighbors.eos.arista_eos.async" = "nornir_arista_eos.operations:aget_lldp_neighbors"
+"get_environment.eos.arista_eos.sync" = "nornir_arista_eos.operations:get_environment"
+"get_environment.eos.arista_eos.async" = "nornir_arista_eos.operations:aget_environment"
+"get_bgp_neighbors.eos.arista_eos.sync" = "nornir_arista_eos.operations:get_bgp_neighbors"
+"get_bgp_neighbors.eos.arista_eos.async" = "nornir_arista_eos.operations:aget_bgp_neighbors"
+"ping.eos.arista_eos.sync" = "nornir_arista_eos.operations:ping"
+"ping.eos.arista_eos.async" = "nornir_arista_eos.operations:aping"
+"traceroute.eos.arista_eos.sync" = "nornir_arista_eos.operations:traceroute"
+"traceroute.eos.arista_eos.async" = "nornir_arista_eos.operations:atraceroute"
 
 [project.urls]
 Homepage = "https://github.com/nornir-automation/nornir-arista-eos"
 Repository = "https://github.com/nornir-automation/nornir-arista-eos"
 Issues = "https://github.com/nornir-automation/nornir-arista-eos/issues"
+Changelog = "https://github.com/nornir-automation/nornir-arista-eos/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = [

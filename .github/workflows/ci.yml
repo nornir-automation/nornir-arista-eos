@@ -43,6 +43,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv build
+      - run: uv run --isolated --no-project --with dist/*.whl python tests/wheel_importability.py
       - uses: actions/upload-artifact@v4
         with:
           name: dist

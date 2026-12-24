@@ -381,14 +381,14 @@ wheels = [
 
 [[package]]
 name = "nornir"
-version = "3.7.0b1"
+version = "3.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ruamel-yaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/94/64/197a734acf9260ed8dfb21e2fd2ee68adda141883d920385b155dc528076/nornir-3.7.0b1.tar.gz", hash = "sha256:bdcafc59421413cee96a130edd06212847c978e379c42754122402760904e9ba", size = 75574, upload-time = "2026-11-26T07:15:52.805Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/56/b8/2d4346cc2c9d44657a414249c9b970756ab81855360aecf7beccae32732d/nornir-3.7.0.tar.gz", hash = "sha256:9245b43ad0abd839ec577018b558a5708242a282fd0142f8481f086ef21c0225", size = 90061, upload-time = "2026-12-23T18:14:45.566Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6f/7c/6f8763d947c38c6d40d24c0774c07b95a560a1f504658f4dd794938b5552/nornir-3.7.0b1-py3-none-any.whl", hash = "sha256:c7d735d51ca297911e43b411e60de37867f18ec72bacbbf1585b0a9a4f2bfee1", size = 79807, upload-time = "2026-11-26T07:15:51.587Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/63/ec47b9561314060c7164e9ba6625cc2bc9e3fc0631e1a9a2af144e37a8b9/nornir-3.7.0-py3-none-any.whl", hash = "sha256:6fde6f03fcb90dd23feec8444eb444b4f462b1b15655e400c70d8765a1510ab3", size = 101419, upload-time = "2026-12-23T18:14:44.214Z" },
 ]
 
 [[package]]
@@ -419,8 +419,8 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "httpx", specifier = ">=0.28,<1" },
-    { name = "nornir", specifier = ">=3.7.0b1,<4" },
-    { name = "nornir-operations", marker = "extra == 'operations'", git = "https://github.com/nornir-automation/nornir-operations.git?rev=5493adc0519626618084b3e9ac41ba76461c9cc0" },
+    { name = "nornir", specifier = ">=3.7,<4" },
+    { name = "nornir-operations", marker = "extra == 'operations'", specifier = ">=0.1.0,<0.2" },
     { name = "pydantic", specifier = ">=2.7,<3" },
 ]
 provides-extras = ["operations"]
@@ -438,10 +438,14 @@ dev = [
 [[package]]
 name = "nornir-operations"
 version = "0.1.0"
-source = { git = "https://github.com/nornir-automation/nornir-operations.git?rev=5493adc0519626618084b3e9ac41ba76461c9cc0#5493adc0519626618084b3e9ac41ba76461c9cc0" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "nornir" },
     { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/37/ef/b6f404f5efbce28e2d78aeb6165658018e48493a858a53d36b944aca3854/nornir_operations-0.1.0.tar.gz", hash = "sha256:abd1c2c32b282bd9ae37ec95b176dc8b1b429f0ece085266c1acec86d4c4526a", size = 16386, upload-time = "2026-12-24T06:45:31.78Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e8/35/46edbc854d7b78449da8bc9a6078d4954162cbd16e4e4227d4ee1fb5a9e7/nornir_operations-0.1.0-py3-none-any.whl", hash = "sha256:6e3d25b7cc1d668a4f42a331b70232a0f2f178a260526d8b73bd61dbc0a84c45", size = 23810, upload-time = "2026-12-24T06:45:30.688Z" },
 ]
 
 [[package]]

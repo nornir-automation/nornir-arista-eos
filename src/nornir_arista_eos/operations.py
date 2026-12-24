@@ -1,7 +1,9 @@
-"""Opt-in nornir-operations tasks for Arista EOS.
+"""nornir-operations tasks for Arista EOS.
 
 Synchronous task names match their operations. Asyncio tasks have an ``a``
-prefix. Register them once with :func:`register_operations`.
+prefix. Entry points register both for platform ``eos`` and connection
+``arista_eos``. Use :func:`register_operations` for another platform or
+connection name.
 """
 
 from __future__ import annotations
@@ -309,12 +311,15 @@ def register_operations(
 ) -> None:
     """Register EOS tasks with Nornir for one run mode.
 
+    Entry points already register both modes for platform ``eos`` and connection
+    ``arista_eos``. Call this for another platform or connection name, once per mode.
+
     Args:
         mode: Register synchronous (``"sync"``) or asyncio (``"async"``) tasks.
         platform: Inventory platform name that selects these tasks.
         connection: Registered name of the EOS connection plugin.
         operations: Operation names to register. All 16 are registered by default.
-        replace: Replace tasks already registered for the selected keys.
+        replace: Replace tasks already registered for the selected keys in this mode.
 
     Raises:
         ValueError: A mode, platform, connection, or operation name is invalid.
@@ -336,7 +341,9 @@ def register_operations(
     with _REGISTRATION_LOCK:
         if not replace:
             tasks = {
-                name: task for name, task in tasks.items() if not _already_registered(name, platform, connection, task)
+                name: task
+                for name, task in tasks.items()
+                if not _already_registered(name, platform, connection, mode, task)
             }
         for name, task in tasks.items():
             bound = (
@@ -347,9 +354,11 @@ def register_operations(
             )
 
 
-def _already_registered(name: str, platform: str, connection: str, task: Callable[..., object]) -> bool:
+def _already_registered(
+    name: str, platform: str, connection: str, mode: Literal["sync", "async"], task: Callable[..., object]
+) -> bool:
     try:
-        existing = OperationRegistry.get(name, platform, connection)
+        existing = OperationRegistry.get(name, platform, connection, kind=mode)
     except OperationNotRegisteredError:
         return False
     if existing.task is task or (

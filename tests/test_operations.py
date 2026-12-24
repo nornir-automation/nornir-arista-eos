@@ -71,7 +71,7 @@ def inventory():
     CapabilityConnectionPluginRegister.deregister_all()
 
 
-def make_nornir(mode, *, second=False, connection=CONNECTION):
+def make_nornir(mode, *, second=False, connection=CONNECTION, platform=None):
     hosts = Hosts()
     for number in range(10, 12 if second else 11):
         name = f"leaf{number}"
@@ -80,7 +80,7 @@ def make_nornir(mode, *, second=False, connection=CONNECTION):
             hostname=f"192.0.2.{number}",
             username="admin",
             password="admin",
-            connection_options={connection: ConnectionOptions(platform=f"eos-{mode}")},
+            connection_options={connection: ConnectionOptions(platform=platform or f"eos-{mode}")},
         )
     runner = ThreadedRunner() if mode == "sync" else AsyncioRunner()
     return Nornir(inventory=Inventory(hosts=hosts), runner=runner)
@@ -100,24 +100,70 @@ async def close(nr, mode):
         await nr.aclose_connections(on_failed=True)
 
 
-def test_registration_is_opt_in_and_respects_conflicts():
+def test_entry_points_register_every_operation_in_both_modes():
+    OperationRegistry.load()
+    for name, tasks in operations._TASKS.items():
+        for mode, task in zip(("sync", "async"), tasks, strict=True):
+            registration = OperationRegistry.get(name, "eos", CONNECTION, kind=mode)
+            assert registration.task is task
+            assert registration.source.kind == "entry_point"
+            operations.register_operations(mode=mode, operations=[name])  # The same task is not a conflict.
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("mode", ["sync", "async"])
+async def test_operation_runs_without_explicit_registration(inventory, eapi, mode):
+    nr = make_nornir(mode, platform="eos")
+    replay(eapi, ["facts"])
+    try:
+        result = await run(nr, mode, "get_facts")
+        assert result["leaf10"][0].result.hostname == "eos1"
+    finally:
+        await close(nr, mode)
+
+
+@pytest.mark.parametrize("mode", ["sync", "async"])
+def test_registration_respects_conflicts(mode):
+    def other_task(task, params): ...
+
+    async def other_atask(task, params): ...
+
+    other, expected = (other_task, operations.get_facts) if mode == "sync" else (other_atask, operations.aget_facts)
+
+    def registered(name):
+        return OperationRegistry.get(name, "eos-other", CONNECTION, kind=mode).task
+
     with pytest.raises(OperationNotRegisteredError):
-        OperationRegistry.get("get_facts", "eos", CONNECTION)
+        registered("get_facts")
 
     try:
-        operations.register_operations(mode="sync", operations=["get_facts"])
-        assert OperationRegistry.get("get_facts", "eos", CONNECTION).task is operations.get_facts
-        with pytest.raises(OperationNotRegisteredError):
-            OperationRegistry.get("get_interfaces", "eos", CONNECTION)
+        OperationRegistry.register(operation="get_facts", platform="eos-other", connection=CONNECTION, task=other)
         with pytest.raises(OperationAlreadyRegisteredError):
-            operations.register_operations(mode="async", operations=["get_interfaces", "get_facts"])
+            operations.register_operations(mode=mode, platform="eos-other", operations=["get_interfaces", "get_facts"])
         with pytest.raises(OperationNotRegisteredError):
-            OperationRegistry.get("get_interfaces", "eos", CONNECTION)
-        operations.register_operations(mode="async", operations=["get_facts"], replace=True)
-        assert OperationRegistry.get("get_facts", "eos", CONNECTION).task is operations.aget_facts
+            registered("get_interfaces")
+        assert registered("get_facts") is other
+        operations.register_operations(mode=mode, platform="eos-other", operations=["get_facts"], replace=True)
+        assert registered("get_facts") is expected
     finally:
-        OperationRegistry.deregister(operation="get_facts", platform="eos", connection=CONNECTION)
-        OperationRegistry.deregister(operation="get_interfaces", platform="eos", connection=CONNECTION)
+        OperationRegistry.deregister(operation="get_facts", platform="eos-other", connection=CONNECTION)
+        OperationRegistry.deregister(operation="get_interfaces", platform="eos-other", connection=CONNECTION)
+
+
+@pytest.mark.parametrize("connection", [CONNECTION, "eos-alias"])
+def test_both_modes_can_be_registered_together(connection):
+    key = {"operation": "get_facts", "platform": "eos-both", "connection": connection}
+    try:
+        for _ in range(2):  # A repeated registration keeps the same tasks.
+            for mode in ("sync", "async"):
+                operations.register_operations(
+                    mode=mode, platform="eos-both", connection=connection, operations=["get_facts"]
+                )
+        for mode, task in (("sync", operations.get_facts), ("async", operations.aget_facts)):
+            registered = OperationRegistry.get(**key, kind=mode).task
+            assert getattr(registered, "func", registered) is task
+    finally:
+        OperationRegistry.deregister(**key)
 
 
 @pytest.mark.anyio
