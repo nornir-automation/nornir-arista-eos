@@ -1,7 +1,9 @@
-"""Opt-in nornir-operations tasks for Arista EOS.
+"""nornir-operations tasks for Arista EOS.
 
 Synchronous task names match their operations. Asyncio tasks have an ``a``
-prefix. Register them once with :func:`register_operations`.
+prefix. Entry points register both for platform ``eos`` and connection
+``arista_eos``. Use :func:`register_operations` for another platform or
+connection name.
 """
 
 from __future__ import annotations
@@ -309,7 +311,8 @@ def register_operations(
 ) -> None:
     """Register EOS tasks with Nornir for one run mode.
 
-    Nornir stores the two modes separately. Call this once per mode to register both.
+    Entry points already register both modes for platform ``eos`` and connection
+    ``arista_eos``. Call this for another platform or connection name, once per mode.
 
     Args:
         mode: Register synchronous (``"sync"``) or asyncio (``"async"``) tasks.

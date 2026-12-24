@@ -13,6 +13,7 @@ The plugin declares both Nornir 3.7 connection modes, `sync` and `asyncio`. Norn
 - `src/nornir_arista_eos/connection.py`: `EosConnection`, the plugin class that Nornir instantiates. It creates the client in `open`/`aopen` and closes it in `close`/`aclose`.
 - `src/nornir_arista_eos/client.py`: `EosClient` (synchronous, `httpx.Client`) and `AsyncEosClient` (asyncio, `httpx.AsyncClient`).
 - `src/nornir_arista_eos/_protocol.py`: builds `runCmds` requests and parses replies without network I/O. Both clients use it, so a protocol change goes here once.
+- `src/nornir_arista_eos/operations.py`: the synchronous and asyncio tasks for `nornir-operations`. Each task has a `nornir.plugins.operation_tasks` entry point in `pyproject.toml`.
 - `src/nornir_arista_eos/options.py`: `EosOptions`, the options read from the connection's Nornir `extras`.
 - `src/nornir_arista_eos/errors.py`: the exceptions; all derive from `EosError`.
 - `tests/`: pytest suite. `respx` answers HTTP requests, so no EOS device is needed.

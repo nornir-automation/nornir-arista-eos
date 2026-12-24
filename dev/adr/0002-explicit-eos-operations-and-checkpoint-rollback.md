@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; the explicit registration is superseded by 0003
 date: 2026-12-21
 ---
 

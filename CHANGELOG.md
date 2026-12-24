@@ -15,9 +15,10 @@ Open the `arista_eos` connection from a Nornir task and send commands to the dev
 
 ### Run nornir-operations on EOS devices
 
-Register the EOS tasks with `register_operations` to run the 16 Operations of the `nornir-operations` catalog, in synchronous or asyncio mode.
+Run the 16 Operations of the `nornir-operations` catalog on hosts with platform `eos`, in synchronous or asyncio mode. Nornir finds the EOS tasks through entry points.
 
 - Collect device state with the getters, and test reachability with `ping` and `traceroute`.
 - Load, compare, commit, confirm and roll back configuration changes through EOS configuration sessions.
+- Call `register_operations` if the inventory uses another platform or connection name.
 
 These Operations need the `operations` extra: `pip install "nornir-arista-eos[operations]"`.
